@@ -1,9 +1,9 @@
 [versions]
 coroutines = "1.10.2"
-kotlin = "2.2.20"
+kotlin = "2.5.20-Beta1"
 jdk = "27"
 jvmTarget = "11"
-ksp = "2.2.20-2.0.3"
+ksp = "2.3.16"
 ktfmt = "0.54"
 moshi = "1.15.1"
 okhttp = "5.1.0"
