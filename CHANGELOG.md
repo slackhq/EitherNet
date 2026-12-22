@@ -4,6 +4,8 @@ Changelog
 **Unreleased**
 --------------
 
+- Build against Kotlin `2.5.20-Beta1`.
+
 2.0.0
 -----
 
