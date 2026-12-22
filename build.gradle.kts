@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 import com.vanniktech.maven.publish.MavenPublishBaseExtension
-import io.gitlab.arturbosch.detekt.Detekt
+import dev.detekt.gradle.Detekt
 import java.net.URI
 import kotlinx.validation.ExperimentalBCVApi
 import org.jetbrains.dokka.gradle.DokkaTask
@@ -94,8 +94,8 @@ subprojects {
     }
   }
 
-  apply(plugin = "io.gitlab.arturbosch.detekt")
-  tasks.withType<Detekt>().configureEach { jvmTarget = tomlJvmTarget }
+  apply(plugin = "dev.detekt")
+  tasks.withType<Detekt>().configureEach { jvmTarget.set(tomlJvmTarget) }
 
   pluginManager.withPlugin("com.vanniktech.maven.publish") {
     apply(plugin = "org.jetbrains.dokka")

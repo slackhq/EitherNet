@@ -404,15 +404,16 @@ class RetrofitIntegrationTest {
     class ResponseBodyConverter(private val errorType: Type) : Converter<ResponseBody, String> {
       override fun convert(value: ResponseBody): String {
         val text = value.string()
-        if (text.startsWith(ERROR_MARKER)) {
-          when (errorType) {
-            String::class.java -> throw ApiException(text)
-            ErrorMarker::class.java -> throw ApiException(ErrorMarker.MARKER)
-            else -> throw ApiException(null)
-          }
-        } else {
+        if (!text.startsWith(ERROR_MARKER)) {
           return text
         }
+        val errorBody =
+          when (errorType) {
+            String::class.java -> text
+            ErrorMarker::class.java -> ErrorMarker.MARKER
+            else -> null
+          }
+        throw ApiException(errorBody)
       }
     }
   }
